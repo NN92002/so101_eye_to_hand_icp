@@ -1,0 +1,117 @@
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.spatial.transform import Rotation
+import yaml
+
+from calibration import calibrate, evaluate
+from robot import ROOT, Robot, pose, transform
+
+
+def configured_pose(config):
+    return pose(config["xyz_m"], Rotation.from_euler("xyz", config["rpy_deg"], degrees=True))
+
+
+def generate(config, path):
+    rng = np.random.default_rng(config["seed"])
+    robot = Robot()
+    model_samples = robot.sample(rng, config["samples_per_link"])
+    truth = configured_pose(config["camera_truth"])
+    camera_from_base = np.linalg.inv(truth)
+    camera, model, positions = [], [], []
+    for _ in range(config["train_frames"] + config["test_frames"]):
+        angles = {joint: rng.uniform(low * 0.45, high * 0.45) for joint, (low, high) in robot.movable.items()}
+        poses = robot.link_poses(angles)
+        reference = np.concatenate([transform(poses[name], points) for name, points in model_samples.items()])
+        observed_samples = robot.sample(rng, config["samples_per_link"])
+        observed_base = np.concatenate([transform(poses[name], points) for name, points in observed_samples.items()])
+        observed = transform(camera_from_base, observed_base)
+        observed += rng.normal(0, config["noise_std_m"], observed.shape)
+        outlier_count = int(len(observed) * config["outlier_fraction"])
+        outliers = rng.choice(len(observed), outlier_count, replace=False)
+        observed[outliers] = rng.uniform(observed.min(0) - 0.1, observed.max(0) + 0.1, (outlier_count, 3))
+        camera.append(rng.permutation(observed))
+        model.append(reference)
+        positions.append(list(angles.values()))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        path, camera_points_m=camera, model_points_base_m=model, T_base_camera_truth=truth,
+        joint_names=list(robot.movable), joint_positions_rad=positions,
+    )
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        checksum = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(block)
+    return checksum.hexdigest()
+
+
+def write_json(path, document):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(document, indent=2, allow_nan=False) + "\n"
+    path.write_text(content)
+    print(content, end="")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="SO-101 targetless eye-to-hand ICP")
+    parser.add_argument("command", choices=["generate", "calibrate", "evaluate"])
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/default.yaml")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "datasets/synthetic.npz")
+    parser.add_argument("--result", type=Path, default=ROOT / "results/calibration.json")
+    parser.add_argument("--report", type=Path, default=ROOT / "results/evaluation.json")
+    args = parser.parse_args()
+    config = yaml.safe_load(args.config.read_text())
+    if args.command == "generate":
+        if args.dataset.suffix != ".npz":
+            parser.error("--dataset must end in .npz")
+        generate(config, args.dataset)
+        print(args.dataset)
+        return
+    with np.load(args.dataset, allow_pickle=False) as data:
+        camera, model = data["camera_points_m"], data["model_points_base_m"]
+        truth = data.get("T_base_camera_truth")
+    for frames in (camera, model):
+        if frames.ndim != 3 or frames.shape[2] != 3 or frames.shape[1] < 3 or not np.isfinite(frames).all():
+            parser.error("Point clouds must be finite arrays of shape (frames, points, 3)")
+    split = config["train_frames"]
+    if len(camera) != len(model) or not 0 < split < len(camera):
+        parser.error("Camera and model frame counts must match and leave at least one held-out frame")
+    options = config["icp"]
+    if options["max_iterations"] < 1 or not 0 < options["trim_fraction"] <= 1 or options["max_distance_m"] <= 0:
+        parser.error("Invalid ICP iteration count, trim fraction or distance threshold")
+    dataset_hash = digest(args.dataset)
+    if args.command == "calibrate":
+        initial = configured_pose(config["initial_guess"])
+        matrix, status = calibrate(camera[:split], model[:split], initial, options)
+        write_json(args.result, {
+            "T_base_camera": matrix.tolist(), "T_base_camera_initial": initial.tolist(),
+            "dataset_sha256": dataset_hash, "train_frames": split, **status,
+        })
+        return
+    result = json.loads(args.result.read_text())
+    if result["dataset_sha256"] != dataset_hash or result["train_frames"] != split:
+        parser.error("Result was produced using a different dataset or training split")
+    matrix = np.asarray(result["T_base_camera"])
+    initial = np.asarray(result["T_base_camera_initial"])
+    threshold = options["max_distance_m"]
+    report = {
+        "held_out_frames": len(camera) - split,
+        "initial": evaluate(camera[split:], model[split:], initial, threshold),
+        "calibrated": evaluate(camera[split:], model[split:], matrix, threshold),
+    }
+    if truth is not None:
+        report["truth_error"] = {
+            "translation_m": float(np.linalg.norm(matrix[:3, 3] - truth[:3, 3])),
+            "rotation_deg": float(np.degrees(Rotation.from_matrix(matrix[:3, :3] @ truth[:3, :3].T).magnitude())),
+        }
+    write_json(args.report, report)
+
+
+if __name__ == "__main__":
+    main()
