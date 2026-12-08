@@ -4,12 +4,15 @@ test_frames: 4
 samples_per_link: 350
 noise_std_m: 0.0005
 outlier_fraction: 0.06
-camera_truth:
-  xyz_m: [0.50, -0.35, 0.65]
-  rpy_deg: [20, 12, -34]
+fixed_camera:
+  position_base_m: [0.51, -0.82, 0.8217729961770647]
+  target_base_m: [0.51, -0.25, 0.001772996177064738]
+  resolution_px: [640, 480]
+  focal_length_mm: 1.88
+  horizontal_aperture_mm: 3.67
 initial_guess:
-  xyz_m: [0.52, -0.37, 0.67]
-  rpy_deg: [24, 9, -29]
+  translation_offset_base_m: [0.02, -0.02, 0.02]
+  rotation_offset_base_rpy_deg: [4, -3, 5]
 icp:
   max_iterations: 100
   max_distance_m: 0.06

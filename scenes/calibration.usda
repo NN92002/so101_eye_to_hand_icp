@@ -14,10 +14,4 @@ def Xform "World" {
     def DomeLight "Fill" {
         float inputs:intensity = 250
     }
-    def Camera "Overview" {
-        float focalLength = 28
-        double3 xformOp:translate = (0.72, -0.65, 0.55)
-        float3 xformOp:rotateXYZ = (65, 0, 48)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
-    }
 }

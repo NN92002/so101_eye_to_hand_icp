@@ -8,18 +8,24 @@ from scipy.spatial.transform import Rotation
 import yaml
 
 from calibration import calibrate, evaluate
-from robot import ROOT, Robot, pose, transform
+from camera import fixed_camera
+from robot import ROOT, Robot, transform
 
 
-def configured_pose(config):
-    return pose(config["xyz_m"], Rotation.from_euler("xyz", config["rpy_deg"], degrees=True))
+def synthetic_initial_pose(config):
+    matrix = fixed_camera(config["fixed_camera"])
+    offsets = config["initial_guess"]
+    rotation = Rotation.from_euler("xyz", offsets["rotation_offset_base_rpy_deg"], degrees=True)
+    matrix[:3, :3] = rotation.as_matrix() @ matrix[:3, :3]
+    matrix[:3, 3] += offsets["translation_offset_base_m"]
+    return matrix
 
 
 def generate(config, path):
     rng = np.random.default_rng(config["seed"])
     robot = Robot()
     model_samples = robot.sample(rng, config["samples_per_link"])
-    truth = configured_pose(config["camera_truth"])
+    truth = fixed_camera(config["fixed_camera"])
     camera_from_base = np.linalg.inv(truth)
     camera, model, positions = [], [], []
     for _ in range(config["train_frames"] + config["test_frames"]):
@@ -87,7 +93,7 @@ def main():
         parser.error("Invalid ICP iteration count, trim fraction or distance threshold")
     dataset_hash = digest(args.dataset)
     if args.command == "calibrate":
-        initial = configured_pose(config["initial_guess"])
+        initial = synthetic_initial_pose(config)
         matrix, status = calibrate(camera[:split], model[:split], initial, options)
         write_json(args.result, {
             "T_base_camera": matrix.tolist(), "T_base_camera_initial": initial.tolist(),

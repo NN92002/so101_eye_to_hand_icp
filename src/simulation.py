@@ -28,7 +28,7 @@ def main():
             import omni.kit.viewport.utility
             viewport = omni.kit.viewport.utility.get_active_viewport()
             if viewport is not None:
-                viewport.camera_path = "/World/Overview"
+                viewport.camera_path = "/World/FixedCamera"
             while app.is_running():
                 app.update()
     finally:
