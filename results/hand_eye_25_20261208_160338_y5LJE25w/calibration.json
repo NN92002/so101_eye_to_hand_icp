@@ -1,0 +1,243 @@
+{
+  "source": "Synthetic FK and projected corner observations with 0.25 px Gaussian noise",
+  "tool_frame": "gripper_frame_link",
+  "train_frames": 25,
+  "held_out_frames": 4,
+  "corners_per_frame": 9,
+  "pose_records": [
+    {
+      "dataset_index": 0,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.387346394208952,
+      "reprojection_max_px": 0.5265047848875453
+    },
+    {
+      "dataset_index": 1,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.23840938363298977,
+      "reprojection_max_px": 0.41158518555374274
+    },
+    {
+      "dataset_index": 2,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.34371823451806477,
+      "reprojection_max_px": 0.5301594818413249
+    },
+    {
+      "dataset_index": 3,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3715375702096338,
+      "reprojection_max_px": 0.5352143906758813
+    },
+    {
+      "dataset_index": 4,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.31109160535163743,
+      "reprojection_max_px": 0.42985523187404034
+    },
+    {
+      "dataset_index": 5,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3720205053989115,
+      "reprojection_max_px": 0.483861037665618
+    },
+    {
+      "dataset_index": 6,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3335182267140453,
+      "reprojection_max_px": 0.5485999151897701
+    },
+    {
+      "dataset_index": 7,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3988018247432479,
+      "reprojection_max_px": 0.6113658594600889
+    },
+    {
+      "dataset_index": 8,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3611822018717931,
+      "reprojection_max_px": 0.6168605724605308
+    },
+    {
+      "dataset_index": 9,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.23911237609028888,
+      "reprojection_max_px": 0.3979900104868245
+    },
+    {
+      "dataset_index": 10,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.4241363704090847,
+      "reprojection_max_px": 0.6711967808882728
+    },
+    {
+      "dataset_index": 11,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.34148372365974267,
+      "reprojection_max_px": 0.4269896830089337
+    },
+    {
+      "dataset_index": 12,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.35485414445330116,
+      "reprojection_max_px": 0.6927037212760292
+    },
+    {
+      "dataset_index": 13,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.37671131665791696,
+      "reprojection_max_px": 0.6570352393911296
+    },
+    {
+      "dataset_index": 14,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.34056603883679654,
+      "reprojection_max_px": 0.6841935051653749
+    },
+    {
+      "dataset_index": 15,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3337078041565233,
+      "reprojection_max_px": 0.5813900221518671
+    },
+    {
+      "dataset_index": 16,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.38911469363234735,
+      "reprojection_max_px": 0.722207830547444
+    },
+    {
+      "dataset_index": 17,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3538155201349933,
+      "reprojection_max_px": 0.6784439927174649
+    },
+    {
+      "dataset_index": 18,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.30715228317439486,
+      "reprojection_max_px": 0.44675030126708803
+    },
+    {
+      "dataset_index": 19,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3496219972831709,
+      "reprojection_max_px": 0.5413540565396788
+    },
+    {
+      "dataset_index": 20,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3334931724960185,
+      "reprojection_max_px": 0.5370477964195053
+    },
+    {
+      "dataset_index": 21,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.40514913349665416,
+      "reprojection_max_px": 0.6530386001769442
+    },
+    {
+      "dataset_index": 22,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3338722496801461,
+      "reprojection_max_px": 0.5295477192531771
+    },
+    {
+      "dataset_index": 23,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.313854613467425,
+      "reprojection_max_px": 0.4053684621321965
+    },
+    {
+      "dataset_index": 24,
+      "used_for_calibration": true,
+      "reprojection_rmse_px": 0.3791913015868005,
+      "reprojection_max_px": 0.6438697514593833
+    },
+    {
+      "dataset_index": 25,
+      "used_for_calibration": false,
+      "reprojection_rmse_px": 0.38889155784515317,
+      "reprojection_max_px": 0.6255083719182191
+    },
+    {
+      "dataset_index": 26,
+      "used_for_calibration": false,
+      "reprojection_rmse_px": 0.26687330526498465,
+      "reprojection_max_px": 0.4625699736887537
+    },
+    {
+      "dataset_index": 27,
+      "used_for_calibration": false,
+      "reprojection_rmse_px": 0.40863441909403175,
+      "reprojection_max_px": 0.6507223898951011
+    },
+    {
+      "dataset_index": 28,
+      "used_for_calibration": false,
+      "reprojection_rmse_px": 0.2296209794517002,
+      "reprojection_max_px": 0.3949277464037004
+    }
+  ],
+  "dataset_sha256": "7fa16afdde880eaf4fef3859bd1927b2a84bed98309760ddd47887ff4146a06d",
+  "camera_preview_dataset_index": 0,
+  "T_base_camera": [
+    [
+      0.9999999219137491,
+      0.0003832313537533757,
+      9.64687777625281e-05,
+      0.5102540694775904
+    ],
+    [
+      0.00038323659605026786,
+      -0.9999999250890174,
+      -5.432928396134421e-05,
+      -0.1699478612989392
+    ],
+    [
+      9.64479498509162e-05,
+      5.436625008498896e-05,
+      -0.9999999938710519,
+      0.8220808611818667
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_tool_board": [
+    [
+      0.00044716043678488804,
+      0.051842564231528394,
+      -0.9986551700068668,
+      -0.04261969042619813
+    ],
+    [
+      0.0013521760543978856,
+      0.9986543255412814,
+      0.05184312584717972,
+      -0.04797650155209043
+    ],
+    [
+      0.9999989858332167,
+      -0.0013735398022820498,
+      0.00037645843045369665,
+      -0.014773544497931423
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "train_rmse_px": 0.3504352152188472,
+  "held_out_rmse_px": 0.3324777765125673,
+  "camera_preview": "calibration_camera_73g_z5t7.png",
+  "board_pdf_sha256": "9043ee32e9c9a07e89c87122ca5ec459b5433e22b98b57b2a51ef4bc89719626",
+  "camera_truth_translation_error_m": 0.0004025550953262921,
+  "camera_truth_rotation_error_deg": 0.022855643641438907
+}

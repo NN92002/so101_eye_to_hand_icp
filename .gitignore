@@ -5,3 +5,15 @@ datasets/*
 results/*
 logs/*
 !**/.gitkeep
+
+# Preserve the input board and the reference 25-pose experiment.
+!/datasets/so101_hand_eye_25_pose_set/
+!/datasets/overhead_cropped.npz
+!/results/charuco_4x4_25mm_cutline.pdf
+!/results/overhead_calibration.json
+!/results/overhead_calibration_camera_1jbuqna0.png
+!/results/hand_eye_25_20261208_160338_y5LJE25w/
+/results/hand_eye_25_20261208_160338_y5LJE25w/*.log
+/results/hand_eye_25_20261208_160338_y5LJE25w/*.zip
+!/results/comparison_25_matched_poses/
+/results/comparison_25_matched_poses/*.log

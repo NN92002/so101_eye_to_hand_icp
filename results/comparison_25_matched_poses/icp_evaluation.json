@@ -1,0 +1,17 @@
+{
+  "held_out_frames": 4,
+  "initial": {
+    "median_m": 0.011251899034992806,
+    "inlier_fraction": 0.9555879899916597,
+    "inlier_rmse_m": 0.015439402887496942
+  },
+  "calibrated": {
+    "median_m": 0.0036968599501339284,
+    "inlier_fraction": 0.9554837364470392,
+    "inlier_rmse_m": 0.005672930408440017
+  },
+  "truth_error": {
+    "translation_m": 3.136174341791681e-05,
+    "rotation_deg": 0.020558861319620897
+  }
+}

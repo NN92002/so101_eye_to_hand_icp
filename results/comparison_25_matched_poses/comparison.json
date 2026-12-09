@@ -1,0 +1,24 @@
+{
+  "source_poses": "results/hand_eye_25_20261208_160338_y5LJE25w/poses.npz",
+  "source_poses_sha256": "7fa16afdde880eaf4fef3859bd1927b2a84bed98309760ddd47887ff4146a06d",
+  "training_poses": 25,
+  "held_out_poses": 4,
+  "chessboard_charuco": {
+    "truth_translation_error_mm": 0.4025550953262921,
+    "truth_rotation_error_deg": 0.022855643641438907,
+    "held_out_point_cloud": {
+      "median_m": 0.0037016492926793118,
+      "inlier_fraction": 0.9554837364470392,
+      "inlier_rmse_m": 0.005678650329878209
+    }
+  },
+  "point_cloud_icp": {
+    "truth_translation_error_mm": 0.03136174341791681,
+    "truth_rotation_error_deg": 0.020558861319620897,
+    "held_out_point_cloud": {
+      "median_m": 0.0036968599501339284,
+      "inlier_fraction": 0.9554837364470392,
+      "inlier_rmse_m": 0.005672930408440017
+    }
+  }
+}

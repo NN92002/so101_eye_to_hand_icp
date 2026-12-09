@@ -61,7 +61,7 @@ class Robot:
             if parts:
                 self.visuals[link.get("name")] = np.concatenate(parts)
 
-    def link_poses(self, angles):
+    def link_poses(self, angles, links=None):
         @lru_cache(maxsize=None)
         def world(link):
             joint = self.joints.get(link)
@@ -74,7 +74,7 @@ class Robot:
                 matrix = matrix @ pose([0, 0, 0], rotation)
             return matrix
 
-        return {name: world(name) for name in self.visuals}
+        return {name: world(name) for name in (self.visuals if links is None else links)}
 
     def sample(self, rng, count):
         samples = {}
