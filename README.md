@@ -23,7 +23,32 @@
 ISAAC_PATH=/path/to/isaacsim ./run_simulation.sh --headless
 ```
 
-`--export-only` 會用 CPU 將 URDF 的零關節角幾何加到 `scenes/calibration.usda` 場景，輸出至 `.local/so101.usda`。完整啟動需可用的 Isaac Sim GPU 執行環境，視窗模式另需圖形顯示環境。Isaac 使用自身的 Python，Kit portable root 設於 `.local/kit`。場景目前用於靜態幾何檢視，包含一台固定的 D435 相機。
+`--export-only` 會用 CPU 將 URDF 的零關節角幾何加到 `scenes/calibration.usda` 場景，輸出至 `.local/so101.usda`。完整啟動需可用的 Isaac Sim GPU 執行環境，視窗模式另需圖形顯示環境。Isaac 使用自身的 Python，Kit portable root 設於 `.local/kit`。
+
+## 鍵盤控制 SO-101 末端 XYZ
+
+執行 `./run_simulation.sh`，點一下 Isaac Sim 的視窗後即可用鍵盤移動場景中的 SO-101。視窗內的 **SO-101 Keyboard Control** 面板顯示 `gripper_frame_link` 原點在手臂基座座標系中的 XYZ，單位是 mm。場景以斜視相機開啟，也可從視窗的相機選單切換至原本的 `FixedCamera`。
+
+| 按鍵 | 動作 |
+| --- | --- |
+| W / S | +X / −X |
+| A / D | +Y / −Y |
+| R / F | +Z / −Z |
+
+每次預設移動 2 mm，例如 `./run_simulation.sh --step-mm 1` 可改為 1 mm。逆向運動學只求末端位置，末端朝向可能隨移動改變。若一步內無法在 URDF 關節範圍與單步 3° 上限內達到目標，該步會被拒絕。模擬直接用運動學更新連桿姿態，沒有碰撞、重力或馬達動力學。關閉視窗即可結束。
+
+### 終端機模式
+
+`./run_keyboard_xyz.sh` 可在互動式終端機試用離線運動學，使用相同的移動按鍵，按 Q 或 Esc 退出。
+
+實機使用已安裝 LeRobot（含 Feetech 支援）和專案 Python 依賴的環境。將範例中的序列埠與 ID 換成實際值，ID 須對應已保存的 SO-101 follower 校正檔。如有自訂校正路徑，可加入 `--calibration-dir`。
+
+```bash
+SO101_PYTHON=/path/to/lerobot-env/bin/python ./run_keyboard_xyz.sh \
+  --port /dev/ttyACM0 --robot-id my_so101 --step-mm 1
+```
+
+實機座標由讀回的關節角計算，使用 LeRobot 的角度模式，實機的關節零點和方向應與專案 URDF 一致。程式沒有碰撞或桌面高度檢查，請在清空的工作區以小步幅操作。退出時 LeRobot 會卸除馬達扭力，請先讓手臂停在有支撐的位置。
 
 ## 固定相機來源
 
